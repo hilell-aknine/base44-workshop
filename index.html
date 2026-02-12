@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מדריך פרומפטים — סדנת Base44</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* === PRIMARY PALETTE === */
+      --petrol: #0E5660;
+      --petrol-dark: #093E46;
+      --petrol-light: #2A727C;
+      --petrol-soft: #E8F4F6;
+      --gold: #D8AF47;
+      --gold-light: #E1B13F;
+      --gold-soft: #FDF6E3;
+      --gold-border: rgba(216,175,71,0.25);
+      /* === SEMANTIC === */
+      --success: #1B7A3D;
+      --success-bg: #EDF7F0;
+      --warn: #C67A1A;
+      --warn-bg: #FEF5E7;
+      --info: #1565A8;
+      --info-bg: #E9F2FB;
+      /* === BASE === */
+      --white: #FFFFFF;
+      --bg: #F7F8FA;
+      --text: #1E2D35;
+      --text-secondary: #4A6572;
+      --text-muted: #8A9BA5;
+      --border: #E2E8EC;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+      text-align: right;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════
+       COVER
+    ═══════════════════════════════════════ */
+    .cover {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--petrol-dark) 0%, var(--petrol) 45%, var(--petrol-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -20%; right: -20%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216,175,71,0.06) 0%, transparent 70%);
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -15%; left: -15%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    }
+    .cover-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 26px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 400;
+      margin-bottom: 30px;
+      position: relative;
+      letter-spacing: 0.3px;
+    }
+    .cover h1 {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      position: relative;
+      letter-spacing: -0.5px;
+    }
+    .cover h1 span { color: var(--gold); }
+    .cover .subtitle {
+      font-size: 19px;
+      font-weight: 300;
+      opacity: 0.85;
+      margin-bottom: 40px;
+      max-width: 560px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .cover-tools {
+      display: flex;
+      gap: 18px;
+      position: relative;
+    }
+    .cover-tool {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .cover-tool .tool-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+
+    /* ═══════════════════════════════════════
+       CONTENT WRAPPER
+    ═══════════════════════════════════════ */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 50px 32px 40px;
+    }
+
+    /* ═══════════════════════════════════════
+       INTRO CARD
+    ═══════════════════════════════════════ */
+    .intro-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 4px rgba(14,86,96,0.06);
+      border-right: 5px solid var(--gold);
+    }
+    .intro-card h2 {
+      font-size: 21px;
+      color: var(--petrol);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .intro-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .intro-list {
+      list-style: none;
+      padding: 0;
+    }
+    .intro-list li {
+      padding: 8px 0;
+      padding-right: 30px;
+      position: relative;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .intro-list li::before {
+      content: '\2713';
+      position: absolute;
+      right: 0;
+      top: 8px;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .intro-list li strong {
+      color: var(--petrol);
+    }
+
+    /* ═══════════════════════════════════════
+       STEP SECTIONS
+    ═══════════════════════════════════════ */
+    .step-section {
+      margin-bottom: 16px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .step-num {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .step-num.green { background: var(--success); }
+    .step-num.orange { background: #C67A1A; }
+    .step-num.purple { background: #6B4F9B; }
+    .step-num.teal { background: var(--petrol-light); }
+    .step-num.gold { background: var(--gold); color: var(--petrol-dark); }
+
+    .step-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--petrol);
+      line-height: 1.3;
+    }
+    .step-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .step-tool {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8B6914;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .step-context {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(14,86,96,0.05);
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .step-context strong { color: var(--petrol); }
+
+    /* ═══════════════════════════════════════
+       PROMPT BOX
+    ═══════════════════════════════════════ */
+    .prompt-box {
+      background: var(--petrol);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .prompt-box::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--gold);
+    }
+    .prompt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .prompt-label span {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .prompt-label .copy-hint {
+      margin-right: auto;
+      color: rgba(255,255,255,0.35);
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .prompt-text {
+      color: #E8EEF0;
+      font-size: 14.5px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      direction: rtl;
+    }
+    .prompt-text .fill {
+      color: var(--gold-light);
+      font-weight: 600;
+      background: rgba(216,175,71,0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* ═══════════════════════════════════════
+       TIP / WARNING / INFO BOXES
+    ═══════════════════════════════════════ */
+    .tip-box {
+      background: var(--success-bg);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      border-right: 4px solid var(--success);
+    }
+    .tip-box .tip-title {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .tip-box p {
+      font-size: 14px;
+      color: #1B5E2E;
+      line-height: 1.65;
+    }
+
+    .warning-box {
+      background: var(--warn-bg);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      border-right: 4px solid var(--warn);
+    }
+    .warning-box .warning-title {
+      font-weight: 700;
+      color: var(--warn);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .warning-box p {
+      font-size: 14px;
+      color: #8B5A13;
+      line-height: 1.65;
+    }
+
+    .info-box {
+      background: var(--info-bg);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      border-right: 4px solid var(--info);
+    }
+    .info-box .info-title {
+      font-weight: 700;
+      color: var(--info);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .info-box p {
+      font-size: 14px;
+      color: #0D4478;
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════
+       VARIATIONS
+    ═══════════════════════════════════════ */
+    .variations {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(14,86,96,0.05);
+      border: 1px solid var(--border);
+    }
+    .variations h4 {
+      font-size: 15px;
+      color: var(--petrol);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .var-item {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      align-items: baseline;
+    }
+    .var-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .var-label {
+      font-weight: 600;
+      color: var(--petrol-light);
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+    .var-value { color: var(--text-secondary); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════
+       DIVIDER
+    ═══════════════════════════════════════ */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to left, transparent, var(--border), transparent);
+      margin: 40px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION HEADER
+    ═══════════════════════════════════════ */
+    .section-header {
+      background: linear-gradient(135deg, var(--petrol-dark), var(--petrol));
+      color: var(--white);
+      padding: 18px 28px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ═══════════════════════════════════════
+       REFERENCE TABLE
+    ═══════════════════════════════════════ */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(14,86,96,0.06);
+      margin-bottom: 32px;
+    }
+    .ref-table th {
+      background: var(--petrol);
+      color: var(--white);
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: right;
+    }
+    .ref-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: middle;
+      color: var(--text-secondary);
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr:hover td { background: var(--petrol-soft); }
+    .ref-table .tool-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ref-table .badge-base44 {
+      background: var(--petrol-soft);
+      color: var(--petrol);
+    }
+    .ref-table .badge-nano {
+      background: var(--gold-soft);
+      color: #8B6914;
+    }
+    .ref-table .badge-ai {
+      background: #F3EEFB;
+      color: #6B4F9B;
+    }
+
+    /* ═══════════════════════════════════════
+       BONUS CARDS
+    ═══════════════════════════════════════ */
+    .bonus-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 1px 4px rgba(216,175,71,0.08);
+    }
+    .bonus-card h3 {
+      color: var(--petrol);
+      font-size: 18px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    /* ═══════════════════════════════════════
+       TIPS TABLE (final section)
+    ═══════════════════════════════════════ */
+    .tips-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tips-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .tips-table tr:last-child { border-bottom: none; }
+    .tips-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+    .tips-table .tip-label {
+      font-weight: 700;
+      color: var(--petrol);
+      width: 140px;
+      font-size: 14px;
+      padding-left: 16px;
+    }
+    .tips-table .tip-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    .footer strong { color: var(--text-secondary); }
+
+    /* ═══════════════════════════════════════
+       PRINT
+    ═══════════════════════════════════════ */
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white; }
+      .step-section, .prompt-box, .tip-box, .warning-box, .variations,
+      .intro-card, .bonus-card, .ref-table {
+        page-break-inside: avoid;
+      }
+      .cover { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="cover-badge">מדריך פרומפטים — למשתתפים</div>
+  <h1>כל הפרומפטים של <span>הסדנה</span></h1>
+  <div class="subtitle">
+    פרומפטים מוכנים לכל שלב בסדנה — העתק, מלא פרטים, הדבק, קבל תוצאה.
+    <br>מותאם ל-Base44 ול-Nano Banana.
+  </div>
+  <div class="cover-tools">
+    <div class="cover-tool">
+      <span class="tool-icon">&#x1F527;</span>
+      Base44
+    </div>
+    <div class="cover-tool">
+      <span class="tool-icon">&#x1F3A8;</span>
+      Nano Banana
+    </div>
+    <div class="cover-tool">
+      <span class="tool-icon">&#x1F916;</span>
+      ChatGPT / Claude
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<div class="content">
+
+  <!-- ── INTRO ── -->
+  <div class="intro-card">
+    <h2>&#x1F4CB; איך להשתמש במדריך הזה</h2>
+    <p>המדריך מכיל פרומפט מוכן לכל שלב בסדנה — בדיוק לפי הסדר שעובדים בו. כל פרומפט מסומן עם הכלי שבו משתמשים.</p>
+    <ul class="intro-list">
+      <li>שדות בצבע <strong style="color: var(--gold);">זהב [בסוגריים]</strong> — למלא עם הפרטים האישיים שלך</li>
+      <li>כל פרומפט עובד כמו שהוא — רק החלף את החלקים המסומנים</li>
+      <li>אחרי כל שלב יש <strong>טיפים</strong> ו<strong>וריאציות</strong> מהסדנה עצמה</li>
+      <li>בסוף המדריך — טבלת סיכום מהירה עם כל הפרומפטים</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 0 — PREPARATION
+  ═══════════════════════════════════════ -->
+  <div class="section-header">&#x1F680; לפני שמתחילים — הכנה</div>
+
+  <div class="step-section">
+    <div class="step-context">
+      <strong>מה זה Base44?</strong> כלי של Vibe Coding — אתה כותב טקסט ומקבל אפליקציה או אתר. כמו "בית מבנייה קלה" — מביאים את הרהיטים שלכם ומיד גרים בפנים. לא צריך ידע טכני.
+    </div>
+
+    <div class="intro-card" style="border-right-color: var(--petrol-light);">
+      <h2>&#x2699;&#xFE0F; הגדרות חשובות ב-Base44</h2>
+      <ul class="intro-list">
+        <li><strong>הרשמה:</strong> נכנסים ל-Base44, מתחברים עם גוגל (הכי פשוט) או אימייל</li>
+        <li><strong>קרדיטים:</strong> כל פעם שמבקשים מ-Base44 לבנות/לשנות משהו — זה עולה קרדיט. בחינם: 7 ביום, ~25 בחודש</li>
+        <li><strong>מצב דיסקאס (Discuss):</strong> מצב ייעוץ — הוא לא בונה כלום, רק מתכנן איתכם. לא עולה קרדיט בנייה!</li>
+        <li><strong>AI Control:</strong> בגלגל שיניים למטה — הנחיות קבועות כמו "תמיד בעברית", "תמיד פרט מה עשית"</li>
+        <li><strong>בחירת מודל:</strong> בהגדרות, בחרו <strong>Opus 4.6</strong> (מודל Claude) — נותן תוצאות עיצוב הרבה יותר טובות</li>
+        <li><strong>Mobile View:</strong> כפתור למעלה — תמיד תבדקו איך האתר נראה בנייד!</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4A1; הטיפ הכי חשוב בסדנה</div>
+      <p><strong>70-80% מהעבודה זה תכנון!</strong> לפני שנכנסים ל-Base44 — תחשבו מה אתם רוצים. עדיף להשקיע 10 דקות בתכנון מאשר לבזבז 5 קרדיטים על ניסוי וטעייה. תשתמשו ב-ChatGPT/Claude כדי לתכנן מראש מה צריך להיות באתר.</p>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט הכנה — אפיון מראש</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-ChatGPT / Claude</span>
+      </div>
+      <div class="prompt-text">אני <span class="fill">[מאמן/מטפל/יועץ ב-___]</span> ורוצה לבנות אתר תדמית מקצועי ב-Base44.
+תן לי 10 שאלות שיעזרו לך לדייק עבורי מה צריך להיות בתוך האתר — חלקים, תוכן, עיצוב, קהל יעד.</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-title">&#x1F4F1; לא מצליחים להעתיק מה-PDF?</div>
+      <p>טריק שימושי: לחצו <strong>Shift + Alt + S</strong> במקלדת, סמנו את הטקסט שרוצים, ואז הדביקו בכל מודל שפה (ChatGPT / Claude / Gemini) ובקשו: "תן לי את הטקסט שכתוב כאן בעברית". הוא יוציא לכם טקסט נקי להעתקה.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 1 — BASIC WEBSITE
+  ═══════════════════════════════════════ -->
+  <div class="step-section">
+    <div class="step-header">
+      <div class="step-num green">1</div>
+      <div>
+        <div class="step-title">אתר תדמית בסיסי</div>
+        <div class="step-subtitle">ניצחון ראשון — כולם רואים אתר תוך דקות</div>
+      </div>
+    </div>
+    <span class="step-tool">&#x1F527; Base44</span>
+
+    <div class="step-context">
+      <strong>מה עושים בשלב הזה:</strong> פותחים את Base44, מעתיקים את הפרומפט, ממלאים את הפרטים האישיים — ותוך כמה דקות יש לכם אתר תדמית מלא עם כל מה שצריך. הפרומפט כבר כולל כפתור וואטסאפ ופרטי קשר.
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #1 — אתר תדמית מלא</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Base44</span>
+      </div>
+      <div class="prompt-text">בנה אתר תדמית בעברית עבור <span class="fill">[שם מלא]</span>, <span class="fill">[מאמן/מטפל/יועץ ב-___]</span>.
+
+האתר כולל:
+- כותרת ראשית: "<span class="fill">[שם]</span> — <span class="fill">[מה אתה עושה]</span> ל<span class="fill">[למי]</span>"
+- תת-כותרת קצרה וחמה
+- סקציית "אודות" עם 4-5 שורות על הניסיון והגישה שלי: <span class="fill">[כתוב 2-3 משפטים על עצמך — שנות ניסיון, התמחות, גישה, משהו אישי]</span>
+- סקציית "ההתמחויות שלי" עם 3-4 נקודות: <span class="fill">[רשום את ההתמחויות]</span>
+- כפתור "בוא נדבר" בולט שפותח וואטסאפ למספר <span class="fill">[05X-XXXXXXX]</span> עם הודעה: "היי, הגעתי מהאתר ואשמח לשמוע פרטים"
+- פוטר עם מספר טלפון ואייקון וואטסאפ
+
+סגנון: <span class="fill">[בחר: חם ומזמין / מקצועי ונקי / מודרני ומינימליסטי]</span>. צבעים רכים ונעימים.
+כיוון טקסט: ימין לשמאל (RTL).
+האתר חייב להיראות מעולה בנייד (mobile-first).</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4A1; איך מילא הלל בסדנה (לדוגמה)</div>
+      <p><strong>כותרת:</strong> "הלל אקנין — עוזר למאמנים ומטפלים להוציא החוצה את האור שלהם"<br>
+      <strong>למי:</strong> למאמנים ומטפלים<br>
+      <strong>אודות:</strong> "מעל שלוש שנים בעולם השיווק והבינה המלאכותית, עזרתי לעמותות ולעסקים להטמיע בינה מלאכותית. אבא לשתיים מאושר."<br>
+      <strong>סגנון:</strong> חם ומזמין</p>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">&#x26A0;&#xFE0F; שימו לב — כפתור וואטסאפ</div>
+      <p>כרגע הכפתור מפנה לוואטסאפ בלבד. אם מישהו ישאיר פרטים בטופס באתר — <strong>הפרטים לא נשמרים לכם בשום מקום</strong> (צריך לחבר בסיס נתונים). לכן ההמלצה: התחילו עם כפתור וואטסאפ + מספר טלפון. זה הכי פשוט והכי אפקטיבי.</p>
+    </div>
+
+    <div class="variations">
+      <h4>&#x1F504; וריאציות — אם רוצים לנסות כיוון אחר:</h4>
+      <div class="var-item">
+        <span class="var-label">סגנון מינימליסטי:</span>
+        <span class="var-value">החלף "חם ומזמין" ב-"מינימליסטי ונקי, הרבה רווח לבן"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">סגנון יוקרתי:</span>
+        <span class="var-value">הוסף "צבעים כהים — שחור, זהב, לבן. סגנון יוקרתי ומקצועי"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">סגנון טבעי:</span>
+        <span class="var-value">הוסף "צבעים טבעיים — ירוק עלים, בז', חום. אווירה רגועה"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 2 — ADMIN PANEL
+  ═══════════════════════════════════════ -->
+  <div class="step-section">
+    <div class="step-header">
+      <div class="step-num gold">2</div>
+      <div>
+        <div class="step-title">פאנל ניהול — שליטה מלאה באתר</div>
+        <div class="step-subtitle">חוסך קרדיטים! שינויים בלי לחזור ל-Base44</div>
+      </div>
+    </div>
+    <span class="step-tool">&#x1F527; Base44</span>
+
+    <div class="step-context">
+      <strong>מה עושים בשלב הזה:</strong> מיד אחרי שיש לנו אתר בסיסי — יוצרים מערכת ניהול מאחורי הקלעים (Admin Panel). ככה כל שינוי עתידי (כותרת, תמונה, טקסט) לא עולה קרדיטים — פשוט נכנסים, משנים, ויוצאים. <strong>זה הטריק שחוסך לכם הכי הרבה כסף!</strong>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #2 — פאנל ניהול אחורי</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Base44</span>
+      </div>
+      <div class="prompt-text">הוסף לאתר מערכת ניהול (Admin Panel) שנגישה דרך כפתור בפוטר למטה.
+
+דרישות:
+1. דף התחברות עם סיסמה פשוטה: <span class="fill">[בחר סיסמה, למשל: 1234]</span>
+2. אחרי התחברות — לוח בקרה בעברית (RTL) עם:
+
+ניהול תוכן:
+- עריכת הכותרת הראשית ותת-הכותרת
+- עריכת פסקת "אודות"
+- עריכת רשימת ההתמחויות
+- החלפה/העלאת תמונות (ראשית, פרופיל)
+- עריכת פרטי קשר (טלפון, וואטסאפ)
+- שינוי צבעים ועיצוב בסיסי
+
+כל שינוי נשמר אוטומטית.
+כפתור "צפה באתר" שפותח את האתר בטאב חדש.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4A1; למה עכשיו ולא בסוף?</div>
+      <p>כי <strong>כל שינוי דרך הפאנל הוא חינמי</strong> — לא עולה קרדיטים! מהרגע שיש לכם פאנל ניהול, תוכלו לשנות כותרות, טקסטים, תמונות ופרטי קשר בלי לפתוח את Base44 מחדש. זה חוסך לכם עשרות קרדיטים לאורך הזמן.</p>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">&#x26A0;&#xFE0F; שנו את הסיסמה!</div>
+      <p>הסיסמה הראשונית (1234) היא זמנית. <strong>שנו אותה מיד</strong> למשהו שרק אתם יודעים. שמרו את הלינק לפאנל הניהול בסימניות.</p>
+    </div>
+
+    <div class="variations">
+      <h4>&#x1F504; שדרוגים לפאנל:</h4>
+      <div class="var-item">
+        <span class="var-label">ניהול מורשים:</span>
+        <span class="var-value">"הוסף אפשרות לתת גישה לניהול האתר גם למשתמשים נוספים לפי כתובת מייל"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">ניהול מאמרים:</span>
+        <span class="var-value">"הוסף לפאנל מערכת ניהול מאמרים — הוספה, עריכה ומחיקה של מאמרים בבלוג"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">סטטיסטיקות:</span>
+        <span class="var-value">"הוסף מעקב אחרי כמות כניסות לאתר ולחיצות על כפתור צור קשר"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 3 — IMAGES
+  ═══════════════════════════════════════ -->
+  <div class="step-section">
+    <div class="step-header">
+      <div class="step-num orange">3</div>
+      <div>
+        <div class="step-title">תמונות תדמית ב-AI</div>
+        <div class="step-subtitle">תמונות מקצועיות — בלי צלם, בלי סטודיו</div>
+      </div>
+    </div>
+    <span class="step-tool">&#x1F3A8; Nano Banana (Google Gemini)</span>
+
+    <div class="step-context">
+      <strong>מה עושים בשלב הזה:</strong> נכנסים ל-Nano Banana (מנוע התמונות של Google Gemini), מעלים תמונה שלכם, ויוצרים תמונת תדמית מקצועית. אחר כך מוסיפים אותה לאתר דרך פאנל הניהול — בחינם!
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #3 — תמונת תדמית ראשית (Hero)</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Nano Banana</span>
+      </div>
+      <div class="prompt-text">צור תמונת תדמית מקצועית של <span class="fill">[מאמנת/מטפל/יועצת]</span>, <span class="fill">[אישה/גבר]</span> בגילאי <span class="fill">[30-40/40-50/50-60]</span>.
+השתמש בתמונה המצורפת כ-reference לפנים ולמראה הכללי.
+
+סגנון: <span class="fill">[בחר: חם ומזמין / מודרני ונקי / רך וטבעי / מקצועי ורציני]</span>
+מבט: ישיר למצלמה, חיוך טבעי וביטחון שקט.
+לבוש: <span class="fill">[בחר: חולצה אלגנטית / ז'קט מקצועי / בגדים נוחים ומסודרים]</span>
+תאורה: רכה וטבעית, בלי צללים חזקים.
+פורמט: מלבני לרוחב (16:9) לשימוש כ-hero image באתר.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4A1; טיפ קריטי — השתמשו במצב Pro!</div>
+      <p>ב-Gemini / Nano Banana יש 3 מצבים: זריז, פתרון בעיות, ו-<strong>Pro</strong>. תמיד עבדו על <strong>מצב Pro</strong> — הוא חושב יותר זמן אבל נותן תוצאות פי 100 יותר טובות, במיוחד לתמונות. לוחצים על שם המודל ובוחרים Pro.</p>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4F8; איך מעלים תמונת reference?</div>
+      <p>ב-Nano Banana לחצו על אייקון ההעלאה, בחרו תמונה <strong>אחת</strong> ברורה של הפנים שלכם (סלפי רגיל מספיק). התוצאה תהיה תמונה מקצועית שמבוססת על איך שאתם באמת נראים.</p>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #3ב — תמונת פרופיל (ריבועית)</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Nano Banana</span>
+      </div>
+      <div class="prompt-text">צור תמונת פרופיל מקצועית של <span class="fill">[מאמנת/מטפל]</span>, <span class="fill">[אישה/גבר]</span> בגילאי <span class="fill">[30-50]</span>.
+השתמש בתמונה המצורפת כ-reference לפנים ולמראה הכללי.
+
+צילום חצי גוף, מבט ישיר למצלמה עם חיוך חם.
+רקע: גוון אחיד רך — <span class="fill">[בז' / תכלת בהיר / אפור בהיר]</span>.
+תאורה: סטודיו, רכה ומחמיאה.
+פורמט: ריבועי (1:1) — לשימוש כתמונת פרופיל.</div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">&#x26A0;&#xFE0F; בלי תמונת reference</div>
+      <p>אם לא מעלים תמונה — Nano Banana ייצר דמות מדומיינת. זה בסדר בתור placeholder, ותמיד אפשר להחליף אחר כך דרך פאנל הניהול.</p>
+    </div>
+
+    <div class="variations">
+      <h4>&#x1F504; סגנונות שונים:</h4>
+      <div class="var-item">
+        <span class="var-label">עסקי:</span>
+        <span class="var-value">"סגנון corporate, חליפה, רקע משרד מודרני, צבעים קרים"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">הוליסטי:</span>
+        <span class="var-value">"סגנון holistic, בגדי פשתן, רקע טבע — עצים ושמש, צבעים אדמתיים"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">אנרגטי:</span>
+        <span class="var-value">"סגנון energetic, חיוך רחב, רקע צבעוני בהיר, תנועה ודינמיות"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 4 — ARTICLE
+  ═══════════════════════════════════════ -->
+  <div class="step-section">
+    <div class="step-header">
+      <div class="step-num purple">4</div>
+      <div>
+        <div class="step-title">מאמר מקצועי + בלוג</div>
+        <div class="step-subtitle">הוכחת מומחיות — תוכן שמראה שאתם יודעים</div>
+      </div>
+    </div>
+    <span class="step-tool">&#x1F916; ChatGPT / Claude</span>
+    <span class="step-tool">&#x1F527; Base44</span>
+
+    <div class="step-context">
+      <strong>מה עושים בשלב הזה:</strong> קודם כל עוברים ל<strong>מצב דיסקאס</strong> ב-Base44 (מתייעצים בלי לבנות). אחר כך כותבים מאמר מקצועי קצר עם מודל שפה, ומוסיפים אותו כעמוד נפרד באתר עם מערכת ניהול מאמרים.
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F4A1; מצב דיסקאס — התייעצות בחינם</div>
+      <p>לפני שמבקשים מ-Base44 לבנות — לחצו על <strong>Discuss</strong>. במצב הזה הוא רק מייעץ ומתכנן, <strong>לא בונה כלום</strong>. ככה תוכלו לחשוב ביחד מה אמור להיות במאמר, באיזה מבנה, ורק אז לעבור למצב בנייה.</p>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #4א — כתיבת מאמר</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-ChatGPT / Claude</span>
+      </div>
+      <div class="prompt-text">כתוב מאמר קצר (300-400 מילים) בעברית בנושא "<span class="fill">[נושא מתחום המומחיות]</span>" מנקודת המבט של <span class="fill">[מאמן/מטפל ב-___]</span>.
+
+מבנה המאמר:
+1. פתיחה: בעיה/מצב שהקוראים מכירים מחייהם
+2. גוף (2-3 פסקאות): תובנה חדשה + דוגמה קונקרטית מהשטח
+3. סיום: צעד ראשון שהקורא יכול לעשות + הזמנה ליצירת קשר
+
+כללים:
+- כתוב בגוף ראשון, כמו שיחה עם חבר חכם
+- לא אקדמי, לא שטחי
+- השתמש בדוגמה קונקרטית
+- אל תשתמש בביטויים שחוקים ("בעולם המודרני", "רבים מאיתנו")
+- כותרת מסקרנת שגורמת ללחוץ</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #4ב — הוספת מאמר + מערכת בלוג לאתר</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Base44</span>
+      </div>
+      <div class="prompt-text">הוסף לאתר:
+1. עמוד חדש בשם "מאמרים" / "בלוג" עם לינק מהתפריט הראשי
+2. שים בו את המאמר הבא:
+
+כותרת: "<span class="fill">[כותרת המאמר]</span>"
+תוכן: <span class="fill">[הדבק את המאמר]</span>
+
+3. הוסף לפאנל הניהול מערכת ניהול מאמרים מלאה — הוספה, עריכה ומחיקה של מאמרים.
+
+עיצוב: גופן קריא, רווח בין פסקאות, כותרת בולטת. כל מאמר כולל תאריך פרסום וזמן קריאה משוער.</div>
+    </div>
+
+    <div class="variations">
+      <h4>&#x1F504; רעיונות לנושאי מאמרים:</h4>
+      <div class="var-item">
+        <span class="var-label">NLP:</span>
+        <span class="var-value">"3 שאלות שמשנות את הדרך שאתה חושב על בעיות"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">אימון:</span>
+        <span class="var-value">"למה לעשות רשימה זה לא מספיק — ומה כן עובד"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">טיפול:</span>
+        <span class="var-value">"הסימן שהגיע הזמן לפנות למטפל (וזה לא מה שחשבת)"</span>
+      </div>
+      <div class="var-item">
+        <span class="var-label">ייעוץ זוגי:</span>
+        <span class="var-value">"הטעות הקטנה שהורסת שיחות זוגיות — ואיך לתקן אותה"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       STEP 5 — UPGRADES
+  ═══════════════════════════════════════ -->
+  <div class="step-section">
+    <div class="step-header">
+      <div class="step-num teal">5</div>
+      <div>
+        <div class="step-title">שדרוגים ושיפורים</div>
+        <div class="step-subtitle">עיצוב, המלצות, וחיבורים חיצוניים</div>
+      </div>
+    </div>
+    <span class="step-tool">&#x1F527; Base44</span>
+
+    <div class="step-context">
+      <strong>מה עושים בשלב הזה:</strong> אחרי שיש לנו אתר עם פאנל ניהול, תמונות ומאמר — הגיע הזמן ללטש. שיפור עיצוב, הוספת המלצות לקוחות, והכרת האפשרויות המתקדמות.
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #5א — שיפור עיצוב</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Base44</span>
+      </div>
+      <div class="prompt-text">שפר את העיצוב של האתר:
+1. הגדל את הכותרת הראשית ועשה אותה בולטת יותר
+2. הוסף רווח בין הסקציות
+3. שנה את הצבעים ל: <span class="fill">[בחר: כתום רך (#FF8C42) עם בז' (#F5F0EB) / כחול רגוע (#4A90D9) עם לבן / ירוק טבעי (#5D9B6A) עם קרם]</span>
+4. ודא שכל הטקסט קריא וברור
+5. שפר את המראה במובייל — הכל חייב להיראות טוב בטלפון</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">
+        <span>&#x1F4CB; פרומפט #5ב — הוספת המלצות</span>
+        <span class="copy-hint">העתק &#8594; הדבק ב-Base44</span>
+      </div>
+      <div class="prompt-text">הוסף סקציית "מה אומרים עליי" עם 2-3 ציטוטים:
+
+"<span class="fill">[שם לקוח/ה]</span>": "<span class="fill">[המלצה קצרה — 1-2 משפטים]</span>"
+"<span class="fill">[שם לקוח/ה]</span>": "<span class="fill">[המלצה קצרה — 1-2 משפטים]</span>"
+
+עיצוב: כרטיסים עם מרכאות גדולות, רקע בהיר, צל רך.
+מיקום: אחרי סקציית "אודות" ולפני "צור קשר".
+
+הוסף גם לפאנל הניהול — אפשרות להוסיף, לערוך ולמחוק המלצות.</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-title">&#x1F517; חיבורים חיצוניים (Integrations)</div>
+      <p>Base44 מאפשר חיבור לכלים חיצוניים: <strong>Google Calendar</strong> (תיאום פגישות), <strong>Gmail</strong> (שליחת מיילים), <strong>Google Sheets</strong> (שמירת נתונים), <strong>Google Docs</strong> ועוד. זה לא חובה עכשיו, אבל שווה לדעת שזה קיים לעתיד.</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-title">&#x1F310; דומיין (כתובת אתר)</div>
+      <p>כרגע האתר שלכם יושב על כתובת של Base44 (למשל: <em>yourapp.base44.app</em>). אם רוצים דומיין משלכם (<em>www.shimsheli.co.il</em>) — צריך לקנות דומיין ולחבר. לא חובה עכשיו.</p>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">&#x1F41B; יש באג? לחצו "Resolve with AI"</div>
+      <p>אם משהו באתר לא עובד — ב-Base44 יש כפתור <strong>"Resolve with AI"</strong>. פשוט לוחצים עליו והוא מתקן לבד. לא צריך להבין מה הבעיה.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       BONUS
+  ═══════════════════════════════════════ -->
+  <div class="section-header">&#x1F381; פרומפטים בונוס — למי שרוצה יותר</div>
+
+  <div class="bonus-card">
+    <h3>&#x1F525; בונוס #1 — דף נחיתה לשירות ספציפי</h3>
+    <div class="prompt-box" style="margin-top: 14px;">
+      <div class="prompt-label">
+        <span>&#x1F4CB; Base44 — דף נחיתה</span>
+      </div>
+      <div class="prompt-text">בנה דף נחיתה בעברית לשירות: "<span class="fill">[שם השירות — למשל: "תוכנית אימון אישי ל-3 חודשים"]</span>"
+
+מבנה:
+- כותרת: "<span class="fill">[תועלת מרכזית — מה הלקוח מקבל]</span>"
+- 3 נקודות כאב (מה מפריע ללקוח היום)
+- 3 נקודות תועלת (מה ישתנה אחרי)
+- איך זה עובד — 3 שלבים פשוטים
+- מחיר: <span class="fill">[אם רלוונטי]</span>
+- כפתור אחד בלבד: "אני רוצה להתחיל" &#8594; לינק לוואטסאפ
+- ביקורת אחת מלקוח מרוצה
+
+סגנון: נקי, ממוקד, עם CTA חזק. RTL עברית.</div>
+    </div>
+    <div class="warning-box" style="margin-top: 14px;">
+      <div class="warning-title">&#x26A0;&#xFE0F; כלל זהב לדפי נחיתה</div>
+      <p><strong>הנעה לפעולה אחת בלבד!</strong> בדף נחיתה — כפתור אחד שמוביל למקום אחד (וואטסאפ / שיחה / רכישה). אל תבלבלו את הגולש עם 5 אפשרויות שונות.</p>
+    </div>
+  </div>
+
+  <div class="bonus-card">
+    <h3>&#x1F3A8; בונוס #2 — לוגו טקסטי</h3>
+    <div class="prompt-box" style="margin-top: 14px;">
+      <div class="prompt-label">
+        <span>&#x1F4CB; Nano Banana — לוגו</span>
+      </div>
+      <div class="prompt-text">צור לוגו מינימליסטי ומקצועי:
+
+טקסט: "<span class="fill">[שם העסק / השם שלך]</span>"
+סגנון: <span class="fill">[מודרני / אלגנטי / טבעי / גיאומטרי]</span>
+צבעים: <span class="fill">[2 צבעים מקסימום — למשל: "כחול כהה וזהב"]</span>
+רקע: שקוף.
+אייקון קטן: <span class="fill">[אופציונלי — למשל: "עלה", "לב", "כוכב", "מוח"]</span>
+פורמט: ריבועי, מינימליסטי, קריא בגודל קטן.</div>
+    </div>
+  </div>
+
+  <div class="bonus-card">
+    <h3>&#x1F4F1; בונוס #3 — פוסט לרשת חברתית</h3>
+    <div class="prompt-box" style="margin-top: 14px;">
+      <div class="prompt-label">
+        <span>&#x1F4CB; ChatGPT / Claude — פוסט</span>
+      </div>
+      <div class="prompt-text">כתוב פוסט קצר (5-7 שורות) לאינסטגרם/פייסבוק שמכריז על האתר החדש שלי.
+
+פרטים:
+- שם: <span class="fill">[שם מלא]</span>
+- מה אני עושה: <span class="fill">[___]</span>
+- לינק לאתר: <span class="fill">[הלינק]</span>
+
+טון: שמח ואותנטי — "עשיתי את זה!"
+לא פורמלי מדי. עם אימוג'י (בלי להגזים).
+סיום: הזמנה להיכנס לאתר + לשתף.</div>
+    </div>
+  </div>
+
+  <div class="bonus-card">
+    <h3>&#x1F4BB; בונוס #4 — עוד רעיונות למה לבנות ב-Base44</h3>
+    <div class="step-context" style="margin-top: 14px;">
+      <p>מעבר לאתר תדמית, אפשר לבנות ב-Base44 כל מיני דברים:</p>
+      <ul class="intro-list">
+        <li><strong>פורטל לימודי:</strong> קורסים דיגיטליים עם שיעורים, וידאו, הערות ומעקב התקדמות</li>
+        <li><strong>מערכת ניהול לקוחות:</strong> CRM פשוט לניהול פגישות, הערות ומעקב</li>
+        <li><strong>מערכת ניהול כלכלי:</strong> אקסל חכם לניהול הכנסות והוצאות</li>
+        <li><strong>מערכת ניהול משימות:</strong> לוח משימות אישי או לצוות</li>
+        <li><strong>משחקים חינוכיים:</strong> כלי למידה אינטראקטיביים (חשבון, שפות, ועוד)</li>
+        <li><strong>דף מוצרים עם סליקה:</strong> אפשר אפילו למכור מוצרים דרך האתר</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       QUICK REFERENCE TABLE
+  ═══════════════════════════════════════ -->
+  <div class="section-header">&#x1F4CA; טבלת סיכום — כל הפרומפטים במבט אחד</div>
+
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>שלב</th>
+        <th>כלי</th>
+        <th>מה מקבלים</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>0</strong></td>
+        <td>אפיון מראש</td>
+        <td><span class="tool-badge badge-ai">ChatGPT / Claude</span></td>
+        <td>תכנון מה צריך להיות באתר</td>
+      </tr>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>אתר תדמית מלא</td>
+        <td><span class="tool-badge badge-base44">Base44</span></td>
+        <td>אתר עם כותרת, אודות, CTA ווואטסאפ</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>פאנל ניהול (Admin)</td>
+        <td><span class="tool-badge badge-base44">Base44</span></td>
+        <td>לוח בקרה לעריכת תוכן — חוסך קרדיטים!</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>תמונת Hero</td>
+        <td><span class="tool-badge badge-nano">Nano Banana</span></td>
+        <td>תמונה ראשית מקצועית (16:9)</td>
+      </tr>
+      <tr>
+        <td><strong>3ב</strong></td>
+        <td>תמונת פרופיל</td>
+        <td><span class="tool-badge badge-nano">Nano Banana</span></td>
+        <td>תמונה ריבועית לפרופיל (1:1)</td>
+      </tr>
+      <tr>
+        <td><strong>4א</strong></td>
+        <td>מאמר מקצועי</td>
+        <td><span class="tool-badge badge-ai">ChatGPT / Claude</span></td>
+        <td>300-400 מילים — הוכחת מומחיות</td>
+      </tr>
+      <tr>
+        <td><strong>4ב</strong></td>
+        <td>הוספת מאמר + בלוג</td>
+        <td><span class="tool-badge badge-base44">Base44</span></td>
+        <td>עמוד בלוג + מערכת ניהול מאמרים</td>
+      </tr>
+      <tr>
+        <td><strong>5א</strong></td>
+        <td>שיפור עיצוב</td>
+        <td><span class="tool-badge badge-base44">Base44</span></td>
+        <td>צבעים, רווחים, מובייל</td>
+      </tr>
+      <tr>
+        <td><strong>5ב</strong></td>
+        <td>המלצות</td>
+        <td><span class="tool-badge badge-base44">Base44</span></td>
+        <td>2-3 ציטוטים מלקוחות</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════════════
+       TIPS
+  ═══════════════════════════════════════ -->
+  <div class="section-header">&#x1F3AF; טיפים מהסדנה — מה שבאמת עובד</div>
+
+  <div class="intro-card" style="border-right-color: var(--petrol-light);">
+    <table class="tips-table">
+      <tr>
+        <td class="tip-label">תכננו לפני</td>
+        <td class="tip-desc">70-80% מהעבודה זה תכנון. תשתמשו ב-GPT/Claude לאפיון לפני שנכנסים ל-Base44</td>
+      </tr>
+      <tr>
+        <td class="tip-label">דיסקאס קודם</td>
+        <td class="tip-desc">מצב Discuss = ייעוץ בחינם. תתייעצו לפני שמבקשים לבנות</td>
+      </tr>
+      <tr>
+        <td class="tip-label">אדמין = חיסכון</td>
+        <td class="tip-desc">פאנל ניהול חוסך קרדיטים — כל שינוי דרכו הוא חינמי</td>
+      </tr>
+      <tr>
+        <td class="tip-label">מובייל ראשון</td>
+        <td class="tip-desc">רוב הגולשים מהנייד — תמיד תבדקו ב-Mobile View</td>
+      </tr>
+      <tr>
+        <td class="tip-label">היו ספציפיים</td>
+        <td class="tip-desc">"צבעים חמים" &#8592; "כתום רך (#FF8C42) עם בז' (#F5F0EB)"</td>
+      </tr>
+      <tr>
+        <td class="tip-label">שינויים קטנים</td>
+        <td class="tip-desc">"שנה רק את הכותרת ל-___" עדיף על "שנה הכל"</td>
+      </tr>
+      <tr>
+        <td class="tip-label">Pro ב-Gemini</td>
+        <td class="tip-desc">תמיד עבדו במצב Pro ב-Nano Banana — תוצאות טובות פי 100</td>
+      </tr>
+      <tr>
+        <td class="tip-label">CTA אחד בדף</td>
+        <td class="tip-desc">בדפי נחיתה: הנעה לפעולה אחת בלבד. לא לבלבל את הגולש</td>
+      </tr>
+      <tr>
+        <td class="tip-label">Opus 4.6</td>
+        <td class="tip-desc">בהגדרות Base44 בחרו מודל Opus 4.6 — הכי טוב לעיצוב</td>
+      </tr>
+      <tr>
+        <td class="tip-label">נסו וחזרו</td>
+        <td class="tip-desc">לא מושלם בפעם הראשונה = נורמלי. שנו מילה אחת ונסו שוב</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <strong>מדריך פרומפטים — סדנת Base44 למאמנים ומטפלים</strong><br>
+    נבנה ע"י הלל אקנין<br>
+    &copy; 2026
+  </div>
+
+</div>
+
+</body>
+</html></content>
